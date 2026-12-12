@@ -1,6 +1,8 @@
+
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const { pool } = require("./config/database");
 
 const app = express();
 
@@ -27,6 +29,29 @@ app.get("/api/health", (req, res) => {
         application: "KuriReview",
         status: "Running"
     });
+});
+
+// Endpoint pengecekan database PostgreSQL
+app.get("/api/health/database", async (req, res) => {
+    try {
+        await pool.query("SELECT 1");
+
+        res.status(200).json({
+            success: true,
+            message: "Database connection is healthy",
+            database: "PostgreSQL",
+            status: "CONNECTED"
+        });
+    } catch (error) {
+        console.error("Database health check failed:", error.message);
+
+        res.status(503).json({
+            success: false,
+            message: "Database connection failed",
+            database: "PostgreSQL",
+            status: "DISCONNECTED"
+        });
+    }
 });
 
 // Endpoint tidak ditemukan
