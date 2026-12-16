@@ -2,7 +2,11 @@
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+
 const { pool } = require("./config/database");
+
+// Import routes
+const authRoutes = require("./routes/auth.routes");
 
 const app = express();
 
@@ -42,8 +46,12 @@ app.get("/api/health/database", async (req, res) => {
             database: "PostgreSQL",
             status: "CONNECTED"
         });
+
     } catch (error) {
-        console.error("Database health check failed:", error.message);
+        console.error(
+            "Database health check failed:",
+            error.message
+        );
 
         res.status(503).json({
             success: false,
@@ -53,6 +61,9 @@ app.get("/api/health/database", async (req, res) => {
         });
     }
 });
+
+// Routes autentikasi
+app.use("/api/auth", authRoutes);
 
 // Endpoint tidak ditemukan
 app.use((req, res) => {
@@ -65,6 +76,17 @@ app.use((req, res) => {
 // Error handler
 app.use((err, req, res, next) => {
     console.error(err.stack);
+
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    if (err.type === "entity.parse.failed") {
+        return res.status(400).json({
+            success: false,
+            message: "Format JSON tidak valid"
+        });
+    }
 
     res.status(500).json({
         success: false,
