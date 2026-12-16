@@ -31,13 +31,14 @@ const sanitizeUser = (user) => ({
 const register = async (data) => {
     const { name, email, password } = data || {};
 
+    // Validasi kolom wajib
     if (
         typeof name !== "string" ||
         typeof email !== "string" ||
         typeof password !== "string" ||
         !name.trim() ||
         !email.trim() ||
-        !password
+        !password.trim()
     ) {
         throw createError(
             "Nama, email, dan password wajib diisi",
@@ -45,9 +46,17 @@ const register = async (data) => {
         );
     }
 
-    const normalizedName = name.trim();
-    const normalizedEmail = email.trim().toLowerCase();
+    // Normalisasi nama dan email
+    const normalizedName = name
+        .normalize("NFC")
+        .trim()
+        .replace(/ +/g, " ");
 
+    const normalizedEmail = email
+        .trim()
+        .toLowerCase();
+
+    // Validasi panjang nama
     if (normalizedName.length > 100) {
         throw createError(
             "Nama maksimal 100 karakter",
@@ -55,15 +64,31 @@ const register = async (data) => {
         );
     }
 
+    // Validasi format nama pengguna
+    const nameRegex =
+        /^\p{L}[\p{L}\p{M}]*(?:[ .’'-]\p{L}[\p{L}\p{M}]*)*\.?$/u;
+
+    if (!nameRegex.test(normalizedName)) {
+        throw createError(
+            "Nama hanya boleh berisi huruf, spasi, dan tanda baca nama yang valid",
+            400
+        );
+    }
+
+    // Validasi format email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (
         !emailRegex.test(normalizedEmail) ||
         normalizedEmail.length > 150
     ) {
-        throw createError("Format email tidak valid", 400);
+        throw createError(
+            "Format email tidak valid",
+            400
+        );
     }
 
+    // Validasi panjang password
     if (
         password.length < 8 ||
         Buffer.byteLength(password, "utf8") > 72
@@ -74,17 +99,23 @@ const register = async (data) => {
         );
     }
 
+    // Memeriksa apakah email sudah terdaftar
     const existingUser = await User.findByEmail(
         normalizedEmail
     );
 
     if (existingUser) {
-        throw createError("Email sudah terdaftar", 409);
+        throw createError(
+            "Email sudah terdaftar",
+            409
+        );
     }
 
+    // Hash password menggunakan Bcrypt
     const passwordHash = await bcrypt.hash(password, 12);
 
     try {
+        // Membuat akun dengan role USER
         const newUser = await User.createUser(
             normalizedName,
             normalizedEmail,
@@ -94,8 +125,13 @@ const register = async (data) => {
         return sanitizeUser(newUser);
 
     } catch (error) {
+
+        // Mencegah duplikasi email pada database
         if (error.code === "23505") {
-            throw createError("Email sudah terdaftar", 409);
+            throw createError(
+                "Email sudah terdaftar",
+                409
+            );
         }
 
         throw error;
@@ -106,11 +142,12 @@ const register = async (data) => {
 const login = async (data) => {
     const { email, password } = data || {};
 
+    // Validasi kolom wajib
     if (
         typeof email !== "string" ||
         typeof password !== "string" ||
         !email.trim() ||
-        !password
+        !password.trim()
     ) {
         throw createError(
             "Email dan password wajib diisi",
@@ -118,6 +155,7 @@ const login = async (data) => {
         );
     }
 
+    // Memeriksa batas panjang password Bcrypt
     if (Buffer.byteLength(password, "utf8") > 72) {
         throw createError(
             "Email atau password salah",
@@ -125,7 +163,11 @@ const login = async (data) => {
         );
     }
 
-    const user = await User.findByEmail(email);
+    // Normalisasi email
+    const normalizedEmail = email.trim().toLowerCase();
+
+    // Mencari akun pengguna
+    const user = await User.findByEmail(normalizedEmail);
 
     if (!user) {
         throw createError(
@@ -134,6 +176,7 @@ const login = async (data) => {
         );
     }
 
+    // Memeriksa kecocokan password
     const validPassword = await bcrypt.compare(
         password,
         user.password_hash
@@ -146,20 +189,29 @@ const login = async (data) => {
         );
     }
 
+    // Memeriksa status akun
     if (!user.is_active) {
-        throw createError("Akun tidak aktif", 403);
+        throw createError(
+            "Akun tidak aktif",
+            403
+        );
     }
 
+    // Membuat access token dan refresh token
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
 
+    // Menyimpan hash refresh token ke database
     const saved = await User.updateRefreshToken(
         user.user_id,
         hashRefreshToken(refreshToken)
     );
 
     if (!saved) {
-        throw createError("Akun tidak aktif", 403);
+        throw createError(
+            "Akun tidak aktif",
+            403
+        );
     }
 
     return {
@@ -171,9 +223,11 @@ const login = async (data) => {
 
 // Memperbarui access token
 const refresh = async (refreshToken) => {
+
+    // Validasi refresh token
     if (
         typeof refreshToken !== "string" ||
-        !refreshToken
+        !refreshToken.trim()
     ) {
         throw createError(
             "Refresh token wajib diisi",
@@ -183,8 +237,17 @@ const refresh = async (refreshToken) => {
 
     let decoded;
 
+    // Verifikasi refresh token
     try {
         decoded = verifyRefreshToken(refreshToken);
+
+        if (
+            !decoded.user_id ||
+            !/^[1-9]\d*$/.test(String(decoded.user_id))
+        ) {
+            throw new Error("Invalid user ID");
+        }
+
     } catch (error) {
         throw createError(
             "Refresh token tidak valid atau kedaluwarsa",
@@ -192,6 +255,7 @@ const refresh = async (refreshToken) => {
         );
     }
 
+    // Memeriksa akun pengguna
     const user = await User.findById(decoded.user_id);
 
     if (!user || !user.is_active) {
@@ -201,6 +265,7 @@ const refresh = async (refreshToken) => {
         );
     }
 
+    // Memeriksa kecocokan refresh token
     const oldTokenHash = hashRefreshToken(refreshToken);
 
     if (user.refresh_token_hash !== oldTokenHash) {
@@ -210,9 +275,11 @@ const refresh = async (refreshToken) => {
         );
     }
 
+    // Membuat token baru
     const newAccessToken = generateAccessToken(user);
     const newRefreshToken = generateRefreshToken(user);
 
+    // Mengganti refresh token lama secara atomik
     const updated = await User.rotateRefreshToken(
         user.user_id,
         oldTokenHash,
@@ -234,9 +301,11 @@ const refresh = async (refreshToken) => {
 
 // Logout pengguna
 const logout = async (refreshToken) => {
+
+    // Validasi refresh token
     if (
         typeof refreshToken !== "string" ||
-        !refreshToken
+        !refreshToken.trim()
     ) {
         throw createError(
             "Refresh token wajib diisi",
@@ -246,8 +315,17 @@ const logout = async (refreshToken) => {
 
     let decoded;
 
+    // Verifikasi refresh token
     try {
         decoded = verifyRefreshToken(refreshToken);
+
+        if (
+            !decoded.user_id ||
+            !/^[1-9]\d*$/.test(String(decoded.user_id))
+        ) {
+            throw new Error("Invalid user ID");
+        }
+
     } catch (error) {
         throw createError(
             "Refresh token tidak valid atau kedaluwarsa",
@@ -255,6 +333,7 @@ const logout = async (refreshToken) => {
         );
     }
 
+    // Menghapus hash refresh token dari database
     await User.clearRefreshToken(
         decoded.user_id,
         hashRefreshToken(refreshToken)
