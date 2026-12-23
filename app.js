@@ -7,6 +7,9 @@ const { pool } = require("./config/database");
 
 // Import routes
 const authRoutes = require("./routes/auth.routes");
+const { authenticate } = require("./middleware/auth.middleware");
+const { authenticatedRoles } = require("./middleware/role.middleware");
+const { profile } = require("./controllers/auth.controller");
 
 const app = express();
 
@@ -16,7 +19,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Penyimpanan poster anime
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// Poster static middleware configured below.
 
 // Endpoint utama
 app.get("/", (req, res) => {
@@ -64,6 +67,46 @@ app.get("/api/health/database", async (req, res) => {
 
 // Routes autentikasi
 app.use("/api/auth", authRoutes);
+app.get("/api/users/me", authenticate, authenticatedRoles, profile);
+
+// Genre, Studio dan Anime Routes
+app.use("/api", require('./routes/genre.routes'));
+app.use("/api", require('./routes/studio.routes'));
+app.use("/api", require('./routes/anime.routes'));
+
+// Rating dan Review Routes
+app.use("/api", require('./routes/review.routes'));
+
+// Upload Poster Routes
+app.use("/api", require('./routes/poster.routes'));
+
+app.use(
+    "/uploads/posters",
+    require("express").static(
+        require("path").join(__dirname, "uploads", "posters"),
+        {
+            dotfiles: "deny",
+            index: false,
+            setHeaders: (res) => {
+                res.setHeader(
+                    "X-Content-Type-Options",
+                    "nosniff"
+                );
+
+                res.setHeader(
+                    "Cross-Origin-Resource-Policy",
+                    "cross-origin"
+                );
+            }
+        }
+    )
+);
+
+// Watchlist Routes
+app.use("/api", require('./routes/watchlist.routes'));
+
+// Admin User Management Routes
+app.use("/api", require('./routes/admin-user.routes'));
 
 // Endpoint tidak ditemukan
 app.use((req, res) => {
@@ -75,7 +118,8 @@ app.use((req, res) => {
 
 // Error handler
 app.use((err, req, res, next) => {
-    console.error(err.stack);
+    // Pesan parser dapat memuat potongan kredensial dari request.
+    console.error("Request failed", err.type || "internal");
 
     if (res.headersSent) {
         return next(err);
