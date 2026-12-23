@@ -30,13 +30,7 @@ router.get(
     "/me",
     authenticate,
     authenticatedRoles,
-    (req, res) => {
-        return res.status(200).json({
-            success: true,
-            message: "Data pengguna berhasil diperoleh",
-            data: req.user
-        });
-    }
+    AuthController.profile
 );
 
 module.exports = router;

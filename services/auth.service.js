@@ -76,7 +76,7 @@ const register = async (data) => {
     }
 
     // Validasi format email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@.\p{Cc}]+(?:\.[^\s@.\p{Cc}]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/u;
 
     if (
         !emailRegex.test(normalizedEmail) ||
@@ -90,7 +90,7 @@ const register = async (data) => {
 
     // Validasi panjang password
     if (
-        password.length < 8 ||
+        Array.from(password).length < 8 ||
         Buffer.byteLength(password, "utf8") > 72
     ) {
         throw createError(
@@ -156,7 +156,7 @@ const login = async (data) => {
     }
 
     // Memeriksa batas panjang password Bcrypt
-    if (Buffer.byteLength(password, "utf8") > 72) {
+    if (email.includes("\0") || Buffer.byteLength(password, "utf8") > 72) {
         throw createError(
             "Email atau password salah",
             401
@@ -334,10 +334,13 @@ const logout = async (refreshToken) => {
     }
 
     // Menghapus hash refresh token dari database
-    await User.clearRefreshToken(
+    const revoked = await User.clearRefreshToken(
         decoded.user_id,
         hashRefreshToken(refreshToken)
     );
+    if (!revoked) {
+        throw createError("Refresh token tidak valid", 401);
+    }
 
     return {
         message: "Logout berhasil"

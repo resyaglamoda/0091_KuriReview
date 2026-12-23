@@ -88,7 +88,14 @@ const logout = async (req, res) => {
     }
 };
 
+const profile = (req, res) => res.status(200).json({
+    success: true,
+    message: "Data pengguna berhasil diperoleh",
+    data: req.user
+});
+
 module.exports = {
+    profile,
     register,
     login,
     refresh,
