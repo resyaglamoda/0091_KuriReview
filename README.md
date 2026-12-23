@@ -386,9 +386,6 @@ Koleksi Postman:
 - [Authentication Collection](tests/auth.postman_collection.json)
 - [Backend Modules Collection](tests/modules.postman_collection.json)
 
-## Dokumen Project
-
-- [SRS KuriReview](docs/KuriReview_SRS_0091.docx)
 
 ## Kesimpulan
 

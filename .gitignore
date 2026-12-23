@@ -6,3 +6,7 @@ uploads/
 # Uploaded anime posters
 uploads/posters/*
 !uploads/posters/.gitkeep
+
+# Local documentation and audit reports
+/AGENTS.md
+/docs/
