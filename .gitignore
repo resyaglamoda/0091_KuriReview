@@ -2,3 +2,7 @@ node_modules/
 .env
 uploads/
 *.log
+
+# Uploaded anime posters
+uploads/posters/*
+!uploads/posters/.gitkeep
