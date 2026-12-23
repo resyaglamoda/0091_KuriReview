@@ -1,48 +1,18 @@
-
 # KuriReview - Project Akhir PAM 2026
 
 ## 📌 Informasi Project
+
 - **Nama**: Resya Glamoda Suhendri (20240140091)
 - **Tema**: Hiburan
 - **Judul**: KuriReview: Aplikasi Katalog, Rating, dan Review Anime
 
 ## 📈 Laporan Progres Mingguan
 
-| Minggu | Tanggal | Aktivitas / Fitur | Status |
-| :---: | :--- | :--- | :---: |
-| 1 | 9 Nov 2026 | Menentukan Judul Project dan Tema | ✅ Selesai |
-| 2 | 19 Nov 2026 | Menyusun Dokumen SRS KuriReview | ✅ Selesai |
-| 3 | 26 Nov 2026 | Pembuatan struktur backend, instalasi dependencies, dan konfigurasi REST API menggunakan Node.js dan Express.js | ✅ Selesai |
-| 4 | 12 Des 2026 | Mengganti database MySQL menjadi PostgreSQL dan melakukan penyesuaian dependencies backend | ✅ Selesai |
-| 4 | 12 Des 2026 | Membuat database kurireview_db beserta enam tabel, Primary Key, Foreign Key, dan constraint | ✅ Selesai |
-| 4 | 12 Des 2026 | Membuat file schema.sql sebagai dokumentasi struktur database | ✅ Selesai |
-| 4 | 12 Des 2026 | Konfigurasi environment dan koneksi backend dengan PostgreSQL | ✅ Selesai |
-| 4 | 12 Des 2026 | Integrasi koneksi database dengan server Node.js | ✅ Selesai |
-| 4 | 12 Des 2026 | Membuat endpoint Health Check server dan database serta melakukan pengujian menggunakan Postman | ✅ Selesai |
-| 4 | 12 Des 2026 | Konfigurasi JWT Access Token dan Refresh Token | ✅ Selesai |
-| 4 | 12 Des 2026 | Membuat JWT Utility untuk pembuatan dan verifikasi token | ✅ Selesai |
-| 4 | 12 Des 2026 | Membuat User Model untuk pengelolaan data pengguna pada PostgreSQL | ✅ Selesai |
-| 4 | 12 Des 2026 | Membuat Auth Service untuk registrasi, login, refresh token, dan logout menggunakan JWT dan Bcrypt | ✅ Selesai |
-| 4 | 12 Des 2026 | Membuat Auth Controller untuk menangani request dan response autentikasi | ✅ Selesai |
-| 4 | 12 Des 2026 | Pembuatan middleware autentikasi untuk validasi access token dan pemeriksaan akun pengguna | ✅ Selesai |
-| 5 | 16 Des 2026 | Membuat Role Middleware untuk mengatur hak akses berdasarkan role Admin dan User | ✅ Selesai |
-| 5 | 16 Des 2026 | Membuat Auth Routes untuk endpoint register, login, refresh token, logout, dan informasi akun pengguna | ✅ Selesai |
-| 5 | 16 Des 2026 | Mengintegrasikan Auth Routes ke dalam app.js pada Express.js | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian registrasi akun pengguna melalui Postman | ✅ Selesai |
-| 5 | 16 Des 2026 | Memverifikasi penyimpanan data pengguna dan hash password Bcrypt pada PostgreSQL | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian validasi registrasi untuk email duplikat, format email tidak valid, password terlalu pendek, dan kolom nama kosong | ✅ Selesai |
-| 5 | 16 Des 2026 | Memperbaiki Auth Service dengan menambahkan validasi format nama pengguna dan normalisasi input | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian pencegahan manipulasi role Admin pada proses registrasi | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian Login User serta pembuatan JWT Access Token dan Refresh Token | ✅ Selesai |
-| 5 | 16 Des 2026 | Memverifikasi penyimpanan refresh token dalam bentuk hash SHA-256 pada PostgreSQL | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian login dengan password salah, email tidak terdaftar, dan password kosong | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian pengambilan informasi akun pengguna melalui endpoint GET /api/auth/me menggunakan Bearer Token | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian keamanan middleware autentikasi terhadap request tanpa token dan token tidak valid | ✅ Selesai |
-| 5 | 16 Des 2026 | Membuat Admin Seeder untuk menghasilkan akun Admin dengan password yang di-hash menggunakan Bcrypt | ✅ Selesai |
-| 5 | 16 Des 2026 | Memverifikasi data akun Admin dan User pada database PostgreSQL melalui pgAdmin | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian Login Admin dan memastikan sistem menghasilkan role ADMIN beserta token autentikasi | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian pengambilan informasi akun Admin melalui endpoint GET /api/auth/me | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian penonaktifan akun pengguna pada PostgreSQL | ✅ Selesai |
-| 5 | 16 Des 2026 | Melakukan pengujian penolakan login pada akun yang tidak aktif dengan response 403 Forbidden | ✅ Selesai |
-| 5 | 16 Des 2026 | Menyusun dokumentasi hasil pengujian registrasi, login, autentikasi JWT, dan akun Admin pada README GitHub | ✅ Selesai |
-| 5 | 16 Des 2026 | Melanjutkan pengujian keamanan autentikasi, Refresh Token, Logout, dan pembatasan hak akses Admin dan User | 🔄 Dalam Proses |
+| Minggu | Tanggal | Aktivitas / Fitur |
+| :---: | :--- | :--- |
+| 1 | 9 Nov 2026 | Menentukan tema, judul, dan konsep aplikasi KuriReview. |
+| 2 | 19 Nov 2026 | Menyusun dokumen Software Requirements Specification (SRS) KuriReview, meliputi kebutuhan sistem, fitur aplikasi, hak akses pengguna, dan perancangan database. |
+| 3 | 26 Nov 2026 | Membuat struktur project backend, menginstal dependencies, serta melakukan konfigurasi REST API menggunakan Node.js dan Express.js. |
+| 4 | 12 Des 2026 | • Migrasi database MySQL ke PostgreSQL.<br>• Membuat database kurireview_db dengan enam tabel dan 40 kolom.<br>• Membuat schema.sql, Primary Key, Foreign Key, dan constraint.<br>• Konfigurasi environment dan koneksi database.<br>• Implementasi dan pengujian Health Check server serta database.<br>• Konfigurasi JWT Access Token dan Refresh Token.<br>• Membuat User Model, Auth Service, Auth Controller, dan Authentication Middleware.<br>• Implementasi registrasi, login, refresh token, dan logout menggunakan JWT dan Bcrypt. |
+| 5 | 16 Des 2026 | • Implementasi Role Middleware untuk Admin dan User.<br>• Membuat dan mengintegrasikan Auth Routes ke dalam app.js.<br>• Pengujian registrasi dan login menggunakan Postman.<br>• Pengujian validasi nama, email, password, dan email duplikat.<br>• Pengujian pencegahan manipulasi role Admin.<br>• Verifikasi hash password Bcrypt dan refresh token SHA-256 pada PostgreSQL.<br>• Pengujian autentikasi JWT, Bearer Token, dan informasi profil pengguna.<br>• Membuat Admin Seeder dan melakukan pengujian Login Admin.<br>• Pengujian akun tidak aktif dan keamanan autentikasi.<br>• Dokumentasi hasil pengujian pada README GitHub. |
+| 6 | 23 Des 2026 | • Audit dan penyesuaian backend berdasarkan SRS versi 1.8.<br>• Penyempurnaan Authentication, Refresh Token, Logout, dan Authorization.<br>• Implementasi CRUDS Genre.<br>• Implementasi Studio Reference dan seeder 15 studio anime.<br>• Implementasi CRUDS Anime, pencarian judul, dan filter genre.<br>• Implementasi CRUDS Rating dan Review beserta moderasi Admin.<br>• Implementasi CRUDS Watchlist pribadi dan pengelolaan watchlist oleh Admin.<br>• Implementasi CRUDS Manajemen Akun oleh Admin.<br>• Implementasi upload, penggantian, dan penghapusan poster anime berformat JPEG, PNG, dan WebP.<br>• Integrasi seluruh endpoint REST API dengan PostgreSQL.<br>• Pengujian keamanan, validasi input, hak akses, dan integritas database.<br>• Automated Testing dengan hasil 17 pengujian berhasil tanpa kegagalan.<br>• Postman Testing dengan hasil 61 requests dan 116 assertions berhasil tanpa kegagalan.<br>• Performance Testing menggunakan 100 data anime dengan waktu respons maksimum 24,19 ms.<br>• NPM Security Audit dengan hasil 0 vulnerabilities.<br>• Finalisasi dokumentasi API dan hasil pengujian pada README.<br>• Pembersihan repository GitHub.<br>• Commit dan push final backend dengan total 36 commit. |
