@@ -2,6 +2,36 @@ const Review = require("../models/review.model");
 const Anime = require("../models/anime.model");
 const api = require("../utils/api");
 
+const validateReviewText = (value) => {
+    const text = api.text(
+        value,
+        "Teks review",
+        10000,
+        false
+    );
+
+    // Review kosong tetap diperbolehkan.
+    if (text === null || text === undefined) {
+        return text;
+    }
+
+    const content = String(text).trim();
+
+    if (content.length === 0) {
+        return text;
+    }
+
+    // Wajib memiliki minimal satu rangkaian
+    // tiga huruf berurutan.
+    if (!/\p{L}{3,}/u.test(content)) {
+        api.fail(
+            400,
+            "Review tidak valid. Tulis komentar yang jelas atau kosongkan jika hanya ingin memberi rating."
+        );
+    }
+
+    return text;
+};
 const validateRating = (value) => {
     if (
         typeof value !== "number" ||
@@ -100,12 +130,7 @@ const create = async (req) => {
 
     const rating = validateRating(body.rating);
 
-    const reviewText = api.text(
-        body.review_text,
-        "Teks review",
-        10000,
-        false
-    );
+    const reviewText = validateReviewText(body.review_text);
 
     api.found(
         await Anime.findById(animeId),
@@ -144,12 +169,7 @@ const update = async (req) => {
 
     const reviewText = body.review_text === undefined
         ? review.review_text
-        : api.text(
-            body.review_text,
-            "Teks review",
-            10000,
-            false
-        );
+        : validateReviewText(body.review_text);
 
     const status = adminScope && body.status !== undefined
         ? validateStatus(body.status)
