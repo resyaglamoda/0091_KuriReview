@@ -1,4 +1,4 @@
-
+﻿
 # 🎬 KuriReview — Aplikasi Katalog, Rating, dan Review Anime
 
 **Project Akhir Pengembangan Aplikasi Mobile (PAM) 2026**
@@ -569,7 +569,7 @@ Dokumentasi pengujian backend tersedia pada branch backend:
 - POSTMAN_AUTH_RESULT.txt
 - POSTMAN_MODULES_RESULT.txt
 
-[📂 Lihat Dokumentasi Testing Backend](https://github.com/resyaglamoda/0091_KuriReview/tree/backend/docs)
+[📂 Lihat Dokumentasi Testing Backend](https://github.com/resyaglamoda/0091_API_KuriReview/docs)
 
 ## 🗂️ 8. Struktur Project
 
@@ -657,7 +657,7 @@ Branch: `main`
 
 Source backend saat ini:
 
-https://github.com/resyaglamoda/0091_KuriReview/tree/backend
+https://github.com/resyaglamoda/0091_API_KuriReview
 
 Repository API terpisah sesuai format pengumpulan:
 
@@ -670,3 +670,4 @@ Link repository API terpisah ditambahkan setelah repository tersebut dibuat dan 
 **KuriReview — Project Akhir Pengembangan Aplikasi Mobile 2026**
 
 **Resya Glamoda Suhendri — 20240140091**
+
