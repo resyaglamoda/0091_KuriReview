@@ -1,4 +1,4 @@
-﻿
+
 # 🎬 KuriReview — Aplikasi Katalog, Rating, dan Review Anime
 
 **Project Akhir Pengembangan Aplikasi Mobile (PAM) 2026**
@@ -670,4 +670,3 @@ Link repository API terpisah ditambahkan setelah repository tersebut dibuat dan 
 **KuriReview — Project Akhir Pengembangan Aplikasi Mobile 2026**
 
 **Resya Glamoda Suhendri — 20240140091**
-
